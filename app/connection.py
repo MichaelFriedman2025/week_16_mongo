@@ -2,11 +2,8 @@ import json
 from pymongo import MongoClient
 from os import getenv
 
-MONGO_USER = getenv("MONGO_USER")
-MONGO_PASSWORD = getenv("MONGO_PASSWORD")
-MONGO_HOST = getenv("MONGO_HOST")
-MONGO_URI = F"mongodb+srv://{MONGO_USER}:{MONGO_PASSWORD}@{MONGO_HOST}"
-# MONGO_URI = getenv("MONGO_URI","mongodb://localhost:27017")
+
+MONGO_URI = getenv("MONGO_URI", "mongodb://host.docker.internal:27017")
 
 mongo_db = getenv("MONGO_DB", "testdb")
 mongo_collection = getenv("MONGO_COLLECTION", "testcollection")
